@@ -1,22 +1,31 @@
 const bcrypt = require('bcryptjs');
 
+const MIN_PASSWORD_LENGTH = 8;
+
 class UserService {
   constructor(database) {
     this.database = database;
   }
 
   register(email, password) {
-    if (password.length < 8) {
-      throw new Error('Lozinka mora imati najmanje 8 znakova.');
-    }
+    this.validatePassword(password);
 
-    const user = this.database.prepare('SELECT * FROM users WHERE email = ?').get(email);
-    if (user) {
+    if (this.findByEmail(email)) {
       throw new Error('Nalog sa ovim emailom već postoji.');
     }
 
     const passwordHash = bcrypt.hashSync(password, 10);
     this.database.prepare('INSERT INTO users (email, password_hash) VALUES (?, ?)').run(email, passwordHash);
+  }
+
+  validatePassword(password) {
+    if (password.length < MIN_PASSWORD_LENGTH) {
+      throw new Error(`Lozinka mora imati najmanje ${MIN_PASSWORD_LENGTH} znakova.`);
+    }
+  }
+
+  findByEmail(email) {
+    return this.database.prepare('SELECT * FROM users WHERE email = ?').get(email);
   }
 }
 
