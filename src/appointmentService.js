@@ -21,6 +21,8 @@ class AppointmentService {
     return this.database.prepare('SELECT * FROM appointments WHERE user_id = ?').all(userId);
   }
 
+  cancel(appointmentId, userId) {}
+
   isInPast(startTime) {
     return new Date(startTime) < new Date();
   }
