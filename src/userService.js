@@ -18,6 +18,8 @@ class UserService {
     this.database.prepare('INSERT INTO users (email, password_hash) VALUES (?, ?)').run(email, passwordHash);
   }
 
+  login(email, password) {}
+
   validatePassword(password) {
     if (password.length < MIN_PASSWORD_LENGTH) {
       throw new Error(`Lozinka mora imati najmanje ${MIN_PASSWORD_LENGTH} znakova.`);
