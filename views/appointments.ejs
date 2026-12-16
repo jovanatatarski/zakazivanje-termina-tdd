@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moji termini - Salon</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <span><%= email %></span>
+    <form method="post" action="/logout">
+      <button type="submit" class="secondary">Odjavi se</button>
+    </form>
+  </header>
+
+  <main class="card wide">
+    <h1>Zakaži termin</h1>
+
+    <% if (error) { %>
+      <p class="error"><%= error %></p>
+    <% } %>
+
+    <form method="post" action="/appointments">
+      <label for="treatmentId">Usluga</label>
+      <select id="treatmentId" name="treatmentId">
+        <% treatments.forEach((treatment) => { %>
+          <option value="<%= treatment.id %>"><%= treatment.name %> (<%= treatment.price %> din)</option>
+        <% }) %>
+      </select>
+
+      <label for="date">Datum</label>
+      <input id="date" name="date" type="date" required>
+
+      <label for="time">Vreme</label>
+      <select id="time" name="time">
+        <% hours.forEach((hour) => { %>
+          <option><%= hour %></option>
+        <% }) %>
+      </select>
+
+      <button type="submit">Zakaži</button>
+    </form>
+
+    <h2>Moji termini</h2>
+
+    <% if (appointments.length === 0) { %>
+      <p>Nemate zakazanih termina.</p>
+    <% } %>
+
+    <ul>
+      <% appointments.forEach((appointment) => { %>
+        <li>
+          <span>
+            <strong><%= treatments.find((treatment) => treatment.id === appointment.treatment_id).name %></strong>
+            <%= new Date(appointment.start_time).toLocaleString('sr-Latn-RS', { dateStyle: 'medium', timeStyle: 'short' }) %>
+          </span>
+          <form method="post" action="/appointments/<%= appointment.id %>/cancel">
+            <button type="submit" class="secondary">Otkaži</button>
+          </form>
+        </li>
+      <% }) %>
+    </ul>
+  </main>
+</body>
+</html>
