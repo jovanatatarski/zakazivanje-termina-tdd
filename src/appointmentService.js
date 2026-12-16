@@ -21,6 +21,16 @@ class AppointmentService {
     return this.database.prepare('SELECT * FROM appointments WHERE user_id = ?').all(userId);
   }
 
+  cancel(appointmentId, userId) {
+    const result = this.database
+      .prepare('DELETE FROM appointments WHERE id = ? AND user_id = ?')
+      .run(appointmentId, userId);
+
+    if (result.changes === 0) {
+      throw new Error('Možete otkazati samo svoj termin.');
+    }
+  }
+
   isInPast(startTime) {
     return new Date(startTime) < new Date();
   }
