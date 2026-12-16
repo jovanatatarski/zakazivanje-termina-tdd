@@ -1,0 +1,16 @@
+{
+  "name": "zakazivanje-termina-tdd",
+  "version": "1.0.0",
+  "description": "Salon appointment booking app built with TDD",
+  "private": true,
+  "scripts": {
+    "test": "jest --verbose"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^13.2.0"
+  },
+  "devDependencies": {
+    "jest": "^30.5.2"
+  }
+}
