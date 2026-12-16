@@ -4,12 +4,11 @@ class AppointmentService {
   }
 
   book(userId, treatmentId, startTime) {
-    if (new Date(startTime) < new Date()) {
+    if (this.isInPast(startTime)) {
       throw new Error('Termin ne može biti u prošlosti.');
     }
 
-    const appointment = this.database.prepare('SELECT * FROM appointments WHERE start_time = ?').get(startTime);
-    if (appointment) {
+    if (this.isTaken(startTime)) {
       throw new Error('Termin je zauzet.');
     }
 
@@ -20,6 +19,15 @@ class AppointmentService {
 
   getByUser(userId) {
     return this.database.prepare('SELECT * FROM appointments WHERE user_id = ?').all(userId);
+  }
+
+  isInPast(startTime) {
+    return new Date(startTime) < new Date();
+  }
+
+  isTaken(startTime) {
+    const appointment = this.database.prepare('SELECT * FROM appointments WHERE start_time = ?').get(startTime);
+    return appointment !== undefined;
   }
 }
 
