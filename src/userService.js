@@ -18,6 +18,16 @@ class UserService {
     this.database.prepare('INSERT INTO users (email, password_hash) VALUES (?, ?)').run(email, passwordHash);
   }
 
+  login(email, password) {
+    const user = this.findByEmail(email);
+
+    if (!user || !bcrypt.compareSync(password, user.password_hash)) {
+      throw new Error('Pogrešan email ili lozinka.');
+    }
+
+    return user;
+  }
+
   validatePassword(password) {
     if (password.length < MIN_PASSWORD_LENGTH) {
       throw new Error(`Lozinka mora imati najmanje ${MIN_PASSWORD_LENGTH} znakova.`);
